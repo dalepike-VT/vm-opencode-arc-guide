@@ -20,6 +20,8 @@ COPY config/opencode.json /root/.config/opencode/opencode.json
 
 # Copy entrypoint
 COPY scripts/entrypoint-superpowers.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh && \
+    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
 
 # Stash superpowers AGENTS.md where the volume mount won't clobber it
 COPY harness/AGENTS.superpowers.md /opt/harness/AGENTS.md

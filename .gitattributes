@@ -1,0 +1,7 @@
+# Force LF line endings for all shell scripts (prevents Windows CRLF breakage in containers)
+*.sh text eol=lf
+
+# Keep these as-is
+*.md text eol=auto
+*.json text eol=auto
+*.yml text eol=auto

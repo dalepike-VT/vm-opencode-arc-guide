@@ -19,6 +19,8 @@ COPY config/opencode.json /root/.config/opencode/opencode.json
 
 # Copy entrypoint (handles API key prompt + connectivity check)
 COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh && \
+    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
 
 # Working directory for mounted project files
 RUN mkdir -p /work

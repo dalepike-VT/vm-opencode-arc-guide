@@ -20,6 +20,8 @@ COPY config/opencode.json /root/.config/opencode/opencode.json
 
 # Copy entrypoint
 COPY scripts/entrypoint-harness.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh && \
+    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
 
 # Stash AGENTS.md where the volume mount won't clobber it
 # The entrypoint copies it into /work at runtime if none exists

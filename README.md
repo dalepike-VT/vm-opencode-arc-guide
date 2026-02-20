@@ -26,7 +26,7 @@ The [standard guide](https://github.com/dalepike/opencode-arc-guide) installs Op
 | **Harness** | `docker compose run --rm opencode-harness` | Lightweight structured workflow (plan, confirm, verify). |
 | **Superpowers** | `docker compose run --rm opencode-superpowers` | Full [superpowers](https://github.com/obra/superpowers) methodology: mandatory design-plan-implement-verify phases, TDD, systematic debugging. |
 
-All three prompt for your API key on first run if not provided via `.env`.
+All three read your API key from `.env`. On macOS/Linux, the container can also prompt interactively if `.env` is not set.
 
 ---
 
@@ -40,12 +40,14 @@ All three prompt for your API key on first run if not provided via `.env`.
 
 ### Setup
 
+#### macOS / Linux
+
 ```bash
 # 1. Clone this repo
 git clone https://github.com/dalepike/vm-opencode-arc-guide.git
 cd vm-opencode-arc-guide
 
-# 2. (Optional) Pre-set your API key
+# 2. Set your API key
 cp .env.example .env
 # Edit .env and replace sk-your-key-here with your actual key
 
@@ -58,7 +60,32 @@ docker compose run --rm opencode-harness      # lightweight harness
 docker compose run --rm opencode-superpowers  # full superpowers methodology
 ```
 
-If you skipped step 2, the container will prompt you for your API key at launch. It tests the connection before starting OpenCode.
+#### Windows
+
+Use **Command Prompt** or **Windows Terminal** (not PowerShell ISE).
+
+```cmd
+# 1. Clone this repo
+git clone https://github.com/dalepike/vm-opencode-arc-guide.git
+cd vm-opencode-arc-guide
+
+# 2. Set your API key (required on Windows)
+copy .env.example .env
+notepad .env
+# Replace sk-your-key-here with your actual key, save, and close notepad
+
+# 3. Create a project folder
+mkdir projects
+
+# 4. Build and launch (pick one)
+docker compose run --rm opencode
+docker compose run --rm opencode-harness
+docker compose run --rm opencode-superpowers
+```
+
+> **Windows note:** Setting the API key via `.env` is required on Windows. The interactive prompt may not display correctly in some Windows terminals.
+
+The container tests your API key and network connection before launching OpenCode.
 
 ---
 
