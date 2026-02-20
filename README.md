@@ -34,58 +34,102 @@ All three read your API key from `.env`. On macOS/Linux, the container can also 
 
 ### Prerequisites
 
-- Docker Desktop (macOS/Windows) or Docker Engine (Linux)
+- macOS: Docker Desktop
+- Windows: Docker Desktop + WSL 2 enabled
+- Linux: Docker Engine + Docker Compose plugin
 - VT ARC API key from [llm.arc.vt.edu](https://llm.arc.vt.edu/)
 - VT campus network or VPN connection
 
 ### Setup
 
-#### macOS / Linux
+Your API key is read from `.env` by Docker Compose.  
+If `.env` is missing or empty, the container will ask for a key only when an interactive terminal is available.
+
+#### macOS
 
 ```bash
-# 1. Clone this repo
+# 1) Open Terminal and clone this repo
 git clone https://github.com/dalepike/vm-opencode-arc-guide.git
 cd vm-opencode-arc-guide
 
-# 2. Set your API key
+# 2) Create your API key file
 cp .env.example .env
-# Edit .env and replace sk-your-key-here with your actual key
+# Open .env and replace sk-your-key-here with your real key
+# Tip: you can use TextEdit or any code editor
 
-# 3. Create a project folder (this is what OpenCode can see)
+# 3) Create the shared project folder (this is what OpenCode can access)
 mkdir -p projects
 
-# 4. Build and launch (pick one)
+# 4) Run one mode
 docker compose run --rm opencode              # base
 docker compose run --rm opencode-harness      # lightweight harness
 docker compose run --rm opencode-superpowers  # full superpowers methodology
 ```
 
-#### Windows
+#### Linux
 
-Use **Command Prompt** or **Windows Terminal** (not PowerShell ISE).
-
-```cmd
-# 1. Clone this repo
+```bash
+# 1) Open a terminal and clone this repo
 git clone https://github.com/dalepike/vm-opencode-arc-guide.git
 cd vm-opencode-arc-guide
 
-# 2. Set your API key (required on Windows)
-copy .env.example .env
-notepad .env
-# Replace sk-your-key-here with your actual key, save, and close notepad
+# 2) Confirm Docker is installed and running
+docker --version
+docker compose version
 
-# 3. Create a project folder
-mkdir projects
+# 3) Create your API key file
+cp .env.example .env
+# Open .env and replace sk-your-key-here with your real key
 
-# 4. Build and launch (pick one)
+# 4) Create the shared project folder
+mkdir -p projects
+
+# 5) Run one mode
 docker compose run --rm opencode
 docker compose run --rm opencode-harness
 docker compose run --rm opencode-superpowers
 ```
 
-> **Windows note:** Setting the API key via `.env` is required on Windows. The interactive prompt may not display correctly in some Windows terminals.
+If Docker commands fail with a permissions error, add your user to the docker group and sign out/sign back in:
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+#### Windows (Command Prompt or Windows Terminal)
+
+Use **Command Prompt** or **Windows Terminal**.  
+Do not rely on the interactive API key prompt on Windows. Always use `.env`.
+
+```cmd
+# 1) Clone this repo
+git clone https://github.com/dalepike/vm-opencode-arc-guide.git
+cd vm-opencode-arc-guide
+
+# 2) Create your API key file (required on Windows)
+copy .env.example .env
+notepad .env
+# Replace sk-your-key-here with your actual key, save, and close notepad
+
+# 3) Create the shared project folder
+mkdir projects
+
+# 4) Run one mode
+docker compose run --rm opencode
+docker compose run --rm opencode-harness
+docker compose run --rm opencode-superpowers
+```
 
 The container tests your API key and network connection before launching OpenCode.
+
+### Platform Troubleshooting
+
+- macOS: If Docker commands fail, make sure Docker Desktop is running.
+- Linux: If files in `projects/` are not writable, check host folder permissions.
+- Linux: If `docker compose` is missing, install the Docker Compose plugin for your distro.
+- Windows: If networking fails, connect VT VPN on the host first, then retry.
+- Windows: If Docker Desktop reports WSL issues, run Docker Desktop's WSL 2 setup and restart.
+- All platforms: `401` means API key is invalid or malformed. Re-open `.env` and confirm there are no extra spaces/quotes.
 
 ---
 
@@ -140,7 +184,7 @@ vm-opencode-arc-guide/
 
 1. The container starts and runs its entrypoint script
 2. For harness/superpowers images: copies the AGENTS.md into `/work` if none exists
-3. If `VT_ARC_API_KEY` is not set, prompts you to paste it
+3. If `VT_ARC_API_KEY` is not set and an interactive terminal is available, prompts you to paste it (otherwise exits with `.env` instructions)
 4. Tests connectivity to `llm-api.arc.vt.edu`
 5. If connected, launches OpenCode
 6. OpenCode reads the ARC config and the AGENTS.md from the working directory
