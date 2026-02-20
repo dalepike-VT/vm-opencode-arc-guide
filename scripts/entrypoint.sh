@@ -19,15 +19,19 @@ echo ""
 if [ -z "$VT_ARC_API_KEY" ] || [ "$VT_ARC_API_KEY" = "sk-your-key-here" ]; then
   echo "No API key found."
   echo ""
-  echo "Get yours at: https://llm.arc.vt.edu/"
+  echo "Recommended: Copy .env.example to .env and add your key there."
+  echo "  cp .env.example .env   # then edit .env with your key"
+  echo ""
+  echo "Get a key at: https://llm.arc.vt.edu/"
   echo "  Profile -> Settings -> Account -> API Keys"
   echo ""
   if [ ! -t 0 ]; then
     echo "Error: No interactive TTY detected."
-    echo "Set VT_ARC_API_KEY in .env before running (required in non-interactive shells)."
+    echo "Create a .env file with your API key before running."
+    echo "  cp .env.example .env   # then edit .env with your key"
     exit 1
   fi
-  read -rsp "Paste your VT ARC API key: " VT_ARC_API_KEY
+  read -rsp "Or paste your VT ARC API key here: " VT_ARC_API_KEY
   echo ""
 fi
 

@@ -29,7 +29,9 @@ RUN mkdir -p /home/opencode/.config/opencode && \
 # Copy entrypoint (handles API key prompt + connectivity check)
 COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh && \
-    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
+    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && \
+    head -1 /usr/local/bin/entrypoint.sh | grep -q '#!/bin/bash' || \
+      (echo "ERROR: entrypoint.sh has invalid shebang (possible Windows line endings)" && exit 1)
 
 # Working directory for mounted project files
 RUN mkdir -p /work && \

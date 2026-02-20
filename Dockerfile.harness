@@ -30,7 +30,9 @@ RUN mkdir -p /home/opencode/.config/opencode && \
 # Copy entrypoint
 COPY scripts/entrypoint-harness.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh && \
-    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
+    sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && \
+    head -1 /usr/local/bin/entrypoint.sh | grep -q '#!/bin/bash' || \
+      (echo "ERROR: entrypoint.sh has invalid shebang (possible Windows line endings)" && exit 1)
 
 # Stash AGENTS.md where the volume mount won't clobber it
 # The entrypoint copies it into /work at runtime if none exists

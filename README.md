@@ -42,8 +42,9 @@ All three read your API key from `.env`. On macOS/Linux, the container can also 
 
 ### Setup
 
-Your API key is read from `.env` by Docker Compose.  
-If `.env` is missing or empty, the container will ask for a key only when an interactive terminal is available.
+**All platforms:** Create a `.env` file with your API key before running. This is the recommended and most reliable method.
+
+On macOS and Linux, the container can also prompt interactively if `.env` is missing, but `.env` is required on Windows and in non-interactive shells.
 
 #### macOS
 
@@ -98,15 +99,20 @@ sudo usermod -aG docker "$USER"
 
 #### Windows (Command Prompt or Windows Terminal)
 
-Use **Command Prompt** or **Windows Terminal**.  
-Do not rely on the interactive API key prompt on Windows. Always use `.env`.
+Use **Command Prompt** or **Windows Terminal** (not PowerShell ISE).
+The `.env` file is **required** on Windows. The interactive API key prompt does not work reliably with Docker on Windows due to TTY limitations.
+
+**Before you start:**
+- Docker Desktop must be installed with **WSL 2** backend enabled
+- If Docker Desktop prompts you to enable WSL 2, follow its instructions and restart
+- Connect to **VT VPN on the Windows host** before running (not inside WSL)
 
 ```cmd
 # 1) Clone this repo
 git clone https://github.com/dalepike/vm-opencode-arc-guide.git
 cd vm-opencode-arc-guide
 
-# 2) Create your API key file (required on Windows)
+# 2) Create your API key file (REQUIRED on Windows)
 copy .env.example .env
 notepad .env
 # Replace sk-your-key-here with your actual key, save, and close notepad
@@ -127,9 +133,11 @@ The container tests your API key and network connection before launching OpenCod
 - macOS: If Docker commands fail, make sure Docker Desktop is running.
 - Linux: If files in `projects/` are not writable, check host folder permissions.
 - Linux: If `docker compose` is missing, install the Docker Compose plugin for your distro.
-- Windows: If networking fails, connect VT VPN on the host first, then retry.
+- Windows: If networking fails, connect VT VPN on the Windows host first (not inside WSL), then retry.
 - Windows: If Docker Desktop reports WSL issues, run Docker Desktop's WSL 2 setup and restart.
-- All platforms: `401` means API key is invalid or malformed. Re-open `.env` and confirm there are no extra spaces/quotes.
+- Windows: If you see `exec entrypoint.sh: no such file or directory`, Git may have converted line endings. Run `git config core.autocrlf input`, delete the repo, and clone again.
+- Windows: Use Command Prompt or Windows Terminal, not PowerShell ISE.
+- All platforms: `401` means API key is invalid or malformed. Re-open `.env` and confirm there are no extra spaces or quotes around the key.
 
 ---
 
