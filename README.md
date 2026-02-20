@@ -221,6 +221,20 @@ Useful flags:
 
 GitHub Actions runs the same script on every push and pull request via `.github/workflows/smoke-tests.yml`.
 
+Windows VM benchmark (PowerShell):
+
+```powershell
+.\scripts\benchmark-windows.ps1 -Iterations 3
+```
+
+Optional flags:
+
+- `-SkipBuild`: Skip `docker compose build` timing
+- `-OutputDir benchmark-results`: Change output folder
+- `-Services opencode,opencode-harness`: Limit services tested
+
+The benchmark writes CSV/JSON plus a text summary to `benchmark-results/`.
+
 ---
 
 ## Related Projects
