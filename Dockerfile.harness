@@ -11,8 +11,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # Create an unprivileged runtime user
-RUN groupadd --gid 1000 opencode && \
-    useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash opencode
+RUN useradd --create-home --shell /bin/bash opencode
 
 # Install OpenCode
 RUN curl -fsSL https://opencode.ai/install -o /tmp/install.sh && \
