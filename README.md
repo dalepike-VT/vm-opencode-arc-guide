@@ -205,6 +205,24 @@ You can also override per-project by placing your own AGENTS.md in `projects/`. 
 
 ---
 
+## Testing
+
+Run the local smoke test suite:
+
+```bash
+./scripts/test-smoke.sh
+```
+
+Useful flags:
+
+- `--skip-build`: Skip Docker image builds
+- `--skip-docker`: Run only static checks (shell syntax + compose config)
+- `--skip-shellcheck`: Skip shellcheck if not installed
+
+GitHub Actions runs the same script on every push and pull request via `.github/workflows/smoke-tests.yml`.
+
+---
+
 ## Related Projects
 
 | Project | Description |
