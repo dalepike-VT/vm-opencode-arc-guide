@@ -4,7 +4,7 @@ set -e
 # Pass through info flags directly (no auth needed)
 case "$1" in
   --version|-v|--help|-h)
-    exec /root/.opencode/bin/opencode "$@"
+    exec opencode "$@"
     ;;
 esac
 
@@ -31,9 +31,9 @@ if [ -z "$VT_ARC_API_KEY" ] || [ "$VT_ARC_API_KEY" = "sk-your-key-here" ]; then
   echo "Get yours at: https://llm.arc.vt.edu/"
   echo "  Profile -> Settings -> Account -> API Keys"
   echo ""
-  read -rp "Paste your VT ARC API key: " VT_ARC_API_KEY
-  export VT_ARC_API_KEY
+  read -rsp "Paste your VT ARC API key: " VT_ARC_API_KEY
   echo ""
+  export VT_ARC_API_KEY
 
   if [ -z "$VT_ARC_API_KEY" ]; then
     echo "Error: API key is required."
@@ -44,6 +44,8 @@ fi
 # Quick connectivity check
 echo "Testing connection to VT ARC..."
 HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+  --connect-timeout 5 \
+  --max-time 10 \
   -H "Authorization: Bearer $VT_ARC_API_KEY" \
   https://llm-api.arc.vt.edu/api/v1/models 2>/dev/null || echo "000")
 
@@ -62,4 +64,4 @@ else
   echo ""
 fi
 
-exec /root/.opencode/bin/opencode "$@"
+exec opencode "$@"

@@ -1,0 +1,8 @@
+.git
+.env
+.DS_Store
+*.swp
+*.swo
+projects/
+docs/
+PLAN.md

@@ -1,4 +1,5 @@
 FROM ubuntu:24.04
+ARG OPENCODE_VERSION=1.2.6
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -10,12 +11,20 @@ RUN apt-get update && \
 
 # Install OpenCode
 RUN curl -fsSL https://opencode.ai/install -o /tmp/install.sh && \
-    bash /tmp/install.sh && \
-    rm /tmp/install.sh
+    VERSION="${OPENCODE_VERSION}" bash /tmp/install.sh && \
+    rm /tmp/install.sh && \
+    ln -sf /root/.opencode/bin/opencode /usr/local/bin/opencode
+
+# Create an unprivileged runtime user
+RUN groupadd --gid 1000 opencode && \
+    useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash opencode
 
 # Copy VT ARC provider config
-RUN mkdir -p /root/.config/opencode
-COPY config/opencode.json /root/.config/opencode/opencode.json
+COPY config/opencode.json /tmp/opencode.json
+RUN mkdir -p /home/opencode/.config/opencode && \
+    cp /tmp/opencode.json /home/opencode/.config/opencode/opencode.json && \
+    chown -R opencode:opencode /home/opencode/.config && \
+    rm /tmp/opencode.json
 
 # Copy entrypoint (handles API key prompt + connectivity check)
 COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
@@ -23,10 +32,13 @@ RUN chmod +x /usr/local/bin/entrypoint.sh && \
     sed -i 's/\r$//' /usr/local/bin/entrypoint.sh
 
 # Working directory for mounted project files
-RUN mkdir -p /work
+RUN mkdir -p /work && \
+    chown opencode:opencode /work
 WORKDIR /work
 
 # API key is passed via environment variable at runtime (not baked in)
 # Can be set via .env file, -e flag, or entered interactively at launch
+
+USER opencode
 
 ENTRYPOINT ["entrypoint.sh"]
