@@ -4,9 +4,8 @@ services:
     build: .
     stdin_open: true
     tty: true
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      VT_ARC_API_KEY: ${VT_ARC_API_KEY:-}
     volumes:
       - ./projects:/work
 
@@ -17,9 +16,8 @@ services:
       dockerfile: Dockerfile.harness
     stdin_open: true
     tty: true
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      VT_ARC_API_KEY: ${VT_ARC_API_KEY:-}
     volumes:
       - ./projects:/work
 
@@ -30,8 +28,7 @@ services:
       dockerfile: Dockerfile.superpowers
     stdin_open: true
     tty: true
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      VT_ARC_API_KEY: ${VT_ARC_API_KEY:-}
     volumes:
       - ./projects:/work

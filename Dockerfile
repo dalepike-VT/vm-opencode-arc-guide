@@ -9,15 +9,16 @@ RUN apt-get update && \
       python3 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install OpenCode
-RUN curl -fsSL https://opencode.ai/install -o /tmp/install.sh && \
-    VERSION="${OPENCODE_VERSION}" bash /tmp/install.sh && \
-    rm /tmp/install.sh && \
-    ln -sf /root/.opencode/bin/opencode /usr/local/bin/opencode
-
 # Create an unprivileged runtime user
 RUN groupadd --gid 1000 opencode && \
     useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash opencode
+
+# Install OpenCode
+RUN curl -fsSL https://opencode.ai/install -o /tmp/install.sh && \
+    chmod +x /tmp/install.sh && \
+    su - opencode -c "VERSION=${OPENCODE_VERSION} bash /tmp/install.sh" && \
+    rm /tmp/install.sh && \
+    ln -sf /home/opencode/.opencode/bin/opencode /usr/local/bin/opencode
 
 # Copy VT ARC provider config
 COPY config/opencode.json /tmp/opencode.json

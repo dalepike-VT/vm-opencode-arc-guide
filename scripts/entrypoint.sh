@@ -22,14 +22,22 @@ if [ -z "$VT_ARC_API_KEY" ] || [ "$VT_ARC_API_KEY" = "sk-your-key-here" ]; then
   echo "Get yours at: https://llm.arc.vt.edu/"
   echo "  Profile -> Settings -> Account -> API Keys"
   echo ""
-  read -rsp "Paste your VT ARC API key: " VT_ARC_API_KEY
-  echo ""
-  export VT_ARC_API_KEY
-
-  if [ -z "$VT_ARC_API_KEY" ]; then
-    echo "Error: API key is required."
+  if [ ! -t 0 ]; then
+    echo "Error: No interactive TTY detected."
+    echo "Set VT_ARC_API_KEY in .env before running (required in non-interactive shells)."
     exit 1
   fi
+  read -rsp "Paste your VT ARC API key: " VT_ARC_API_KEY
+  echo ""
+fi
+
+# Normalize API key input to avoid Windows CRLF/whitespace issues.
+VT_ARC_API_KEY="$(printf '%s' "$VT_ARC_API_KEY" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+export VT_ARC_API_KEY
+
+if [ -z "$VT_ARC_API_KEY" ] || [ "$VT_ARC_API_KEY" = "sk-your-key-here" ]; then
+  echo "Error: API key is required."
+  exit 1
 fi
 
 # Quick connectivity check
